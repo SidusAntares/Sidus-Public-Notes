@@ -94,7 +94,4 @@ RETURNING Sno,Cno,Grade;
 
 纸质笔记的 `CREATE [UNIQUE] [CLUSTER] INDEX` 属于教材式或特定产品语法。SQL Server 使用 `CREATE CLUSTERED INDEX`；PostgreSQL 使用 `CREATE INDEX` 后通过 `CLUSTER 表 USING 索引` 重排；InnoDB 依据主键等规则选择聚簇索引；SQLite 不提供通用 CLUSTERED INDEX 命令。视图替换在 PostgreSQL 中使用 `CREATE OR REPLACE VIEW`（存在列形状限制），SQLite 通常需要删除并重新创建视图。`ALTER VIEW` 不是跨数据库通用的修改 SELECT 定义方式。
 
-> [!tip] 实验入口
-> `实验/verify_sql.py` 使用 Python 标准库 sqlite3 执行可移植核心查询并验证预期结果；`实验/01_schema_postgresql.sql` 与 `实验/02_queries_postgresql.sql` 提供 PostgreSQL 独立运行脚本。不同方言专有命令不混入 SQLite 测试。
-
 参考：[PostgreSQL 18 SQL Commands](https://www.postgresql.org/docs/18/sql-commands.html)，[MySQL 8.4 CREATE INDEX](https://dev.mysql.com/doc/refman/8.4/en/create-index.html)，[MySQL InnoDB Index Types](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)，[SQLite SQL Language](https://www.sqlite.org/lang.html)。
