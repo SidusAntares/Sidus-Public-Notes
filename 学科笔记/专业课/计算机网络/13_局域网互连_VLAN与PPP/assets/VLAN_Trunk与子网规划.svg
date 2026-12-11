@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660">
+<defs><style>
+.t{font:700 27px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#17212f}.s{font:19px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#253244}.m{font:16px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#4b596b}.node{fill:#fff;stroke:#536273;stroke-width:2}.sw{fill:#eef3f8;stroke:#697789;stroke-width:2}.blue{stroke:#2874c8;fill:none;stroke-width:4}.orange{stroke:#c47a13;fill:none;stroke-width:4}.dashb{stroke:#2874c8;stroke-width:2.5;stroke-dasharray:8 6;fill:none}.dasho{stroke:#c47a13;stroke-width:2.5;stroke-dasharray:8 6;fill:none}
+</style></defs>
+<rect width="1200" height="660" fill="#f7f9fc"/><text x="600" y="45" text-anchor="middle" class="t">Trunk 承载多个 VLAN：VID 决定逻辑归属</text>
+<!-- switches -->
+<rect x="105" y="120" width="300" height="95" rx="14" class="sw"/><text x="255" y="158" text-anchor="middle" class="t">Switch 1</text><text x="255" y="190" text-anchor="middle" class="m">Access 端口 + Trunk 端口</text>
+<rect x="795" y="120" width="300" height="95" rx="14" class="sw"/><text x="945" y="158" text-anchor="middle" class="t">Switch 2</text><text x="945" y="190" text-anchor="middle" class="m">Access 端口 + Trunk 端口</text>
+<!-- trunk -->
+<path d="M405 160 H795" stroke="#536273" stroke-width="9" stroke-linecap="round"/><path d="M405 151 H795" class="blue"/><path d="M405 169 H795" class="orange"/>
+<rect x="500" y="93" width="200" height="48" rx="10" fill="#fff" stroke="#536273" stroke-width="2"/><text x="600" y="123" text-anchor="middle" class="s">Trunk · 802.1Q</text>
+<text x="600" y="203" text-anchor="middle" class="m">同一物理链路携带 VID=10 与 VID=20 的帧</text>
+<!-- endpoints left -->
+<path d="M180 215 V300 H160 V345" class="blue"/><path d="M330 215 V300 H350 V345" class="orange"/>
+<rect x="90" y="345" width="140" height="70" rx="10" class="node"/><text x="160" y="375" text-anchor="middle" class="s">PC 1</text><text x="160" y="400" text-anchor="middle" class="m">VLAN 10</text>
+<rect x="280" y="345" width="140" height="70" rx="10" class="node"/><text x="350" y="375" text-anchor="middle" class="s">PC 2</text><text x="350" y="400" text-anchor="middle" class="m">VLAN 20</text>
+<!-- endpoints right -->
+<path d="M870 215 V300 H850 V345" class="blue"/><path d="M1020 215 V300 H1040 V345" class="orange"/>
+<rect x="780" y="345" width="140" height="70" rx="10" class="node"/><text x="850" y="375" text-anchor="middle" class="s">PC 3</text><text x="850" y="400" text-anchor="middle" class="m">VLAN 10</text>
+<rect x="970" y="345" width="140" height="70" rx="10" class="node"/><text x="1040" y="375" text-anchor="middle" class="s">PC 4</text><text x="1040" y="400" text-anchor="middle" class="m">VLAN 20</text>
+<!-- domain lines -->
+<path d="M160 415 V468 H850 V415" class="dashb"/><text x="505" y="495" text-anchor="middle" class="s" fill="#2874c8">VLAN 10：同一逻辑广播域</text>
+<path d="M350 415 V525 H1040 V415" class="dasho"/><text x="695" y="552" text-anchor="middle" class="s" fill="#c47a13">VLAN 20：另一个逻辑广播域</text>
+<text x="600" y="600" text-anchor="middle" class="m">Access 端口通常接收/发送无标签帧；Trunk 上依据 VID 区分 VLAN；名称只是管理备注。</text>
+<text x="600" y="630" text-anchor="middle" class="m">常见规划：VLAN 10 ↔ 192.168.10.0/24；VLAN 20 ↔ 192.168.20.0/24（工程约定，不是协议强制映射）</text>
+</svg>
